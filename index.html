@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fin'Art — Theatre as a lever for leadership</title>
+<meta name="description" content="Fin'Art uses the techniques of theatre to help leaders and professionals speak with presence, communicate with impact and inspire confidence.">
+<link rel="icon" type="image/png" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+  @font-face{
+    font-family:'Inter'; font-style:normal; font-weight:400; font-display:swap;
+    src:url('assets/fonts/inter-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face{
+    font-family:'Inter'; font-style:normal; font-weight:500; font-display:swap;
+    src:url('assets/fonts/inter-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face{
+    font-family:'Inter'; font-style:normal; font-weight:600; font-display:swap;
+    src:url('assets/fonts/inter-latin-600-normal.woff2') format('woff2');
+  }
+  @font-face{
+    font-family:'Inter'; font-style:normal; font-weight:700; font-display:swap;
+    src:url('assets/fonts/inter-latin-700-normal.woff2') format('woff2');
+  }
+  @font-face{
+    font-family:'Fraunces'; font-style:italic; font-weight:500; font-display:swap;
+    src:url('assets/fonts/fraunces-latin-500-italic.woff2') format('woff2');
+  }
+  @font-face{
+    font-family:'Sora'; font-style:normal; font-weight:600; font-display:swap;
+    src:url('assets/fonts/sora-latin-600-normal.woff2') format('woff2');
+  }
+  @font-face{
+    font-family:'Sora'; font-style:normal; font-weight:700; font-display:swap;
+    src:url('assets/fonts/sora-latin-700-normal.woff2') format('woff2');
+  }
+  :root{
+    --black:#0c0c0c;
+    --near-black:#161616;
+    --white:#ffffff;
+    --paper:#efefef;
+    --grey:#888888;
+    --grey-dark:#454545;
+    --red:#ff1b00;
+    --red-dark:#8f151f;
+    --line: rgba(12,12,12,0.12);
+    --maxw: 1180px;
+    --gap: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--white);
+    color:var(--black);
+    font-family:'Inter', system-ui, sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding-left:var(--gap); padding-right:var(--gap);}
+
+  h1,h2,h3,h4{
+    font-family:'Sora', sans-serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    line-height:1.04;
+    text-transform:lowercase;
+  }
+
+  .eyebrow{
+    font-family:'Inter',sans-serif;
+    font-size:0.72rem;
+    font-weight:700;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--red);
+  }
+
+  .quote{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+  }
+
+  /* ---------- grain overlay ---------- */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:9998;
+    opacity:0.05; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* ---------- custom cursor ---------- */
+  .cursor-dot{
+    position:fixed; top:0; left:0; width:16px; height:16px; border-radius:50%;
+    background:var(--red); pointer-events:none; z-index:9999;
+    transform:translate(-50%,-50%); transition:width .2s,height .2s,background .2s,opacity .2s;
+    opacity:0;
+  }
+  .cursor-dot.show{opacity:1;}
+  .cursor-dot.big{width:52px; height:52px; background:var(--red); opacity:0.18;}
+  @media (hover:none){ .cursor-dot{display:none;} }
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:500;
+    padding:1.1rem 0;
+    transition:background .35s ease, padding .35s ease, border-color .35s ease;
+    border-bottom:1.5px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(255,255,255,0.92);
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+    border-color:var(--line);
+    padding:0.7rem 0;
+  }
+  header .wrap{display:flex; align-items:center; justify-content:space-between;}
+
+  .logo{display:flex; align-items:center;}
+  .logo img{height:38px; width:auto; display:block;}
+  @media (max-width:480px){ .logo img{height:32px;} }
+
+  .footer-logo img{height:64px; width:auto; margin-bottom:1.3rem;}
+  .footer-logo{display:block;}
+
+  nav.main-nav ul{display:flex; gap:2.1rem;}
+  nav.main-nav a{
+    font-size:0.78rem; font-weight:600; letter-spacing:0.09em; text-transform:uppercase;
+    position:relative; padding-bottom:4px;
+  }
+  nav.main-nav a::after{
+    content:""; position:absolute; left:0; bottom:0; width:100%; height:2px;
+    background:var(--red); transform:scaleX(0); transform-origin:right;
+    transition:transform .3s ease;
+  }
+  nav.main-nav a:hover::after{transform:scaleX(1); transform-origin:left;}
+
+  .burger{
+    display:none; width:34px; height:24px; position:relative; cursor:pointer; z-index:600; background:none; border:none;
+  }
+  .burger span{
+    position:absolute; left:0; width:100%; height:2px; background:var(--black); transition:all .3s ease;
+  }
+  .burger span:nth-child(1){top:0;}
+  .burger span:nth-child(2){top:11px;}
+  .burger span:nth-child(3){top:22px;}
+  .burger.open span:nth-child(1){transform:translateY(11px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-11px) rotate(-45deg);}
+
+  .mobile-panel{
+    position:fixed; inset:0; background:var(--black); color:var(--white);
+    z-index:550; display:flex; align-items:center; justify-content:center;
+    transform:translateY(-100%); transition:transform .45s cubic-bezier(.77,0,.18,1);
+  }
+  .mobile-panel.open{transform:translateY(0);}
+  .mobile-panel ul{display:flex; flex-direction:column; gap:1.4rem; text-align:center;}
+  .mobile-panel a{font-family:'Inter',sans-serif; font-weight:700; font-size:1.9rem; letter-spacing:-0.01em;}
+  .mobile-close{
+    position:absolute; top:1.3rem; right:var(--gap); width:34px; height:34px;
+    background:none; border:none; cursor:pointer; z-index:10;
+  }
+  .mobile-close span{
+    position:absolute; top:50%; left:0; width:100%; height:2px; background:var(--white);
+  }
+  .mobile-close span:nth-child(1){transform:translateY(-50%) rotate(45deg);}
+  .mobile-close span:nth-child(2){transform:translateY(-50%) rotate(-45deg);}
+
+  @media (max-width:860px){
+    nav.main-nav{display:none;}
+    .burger{display:block;}
+  }
+
+  /* ---------- marquee ---------- */
+  .hero-viewport{min-height:100svh; display:flex; flex-direction:column;}
+  .marquee{
+    flex:0 0 auto;
+    background:transparent; color:var(--black);
+    overflow:hidden; white-space:nowrap; padding:1rem 0;
+  }
+  .marquee-track{display:inline-flex; animation:marquee 50s linear infinite;}
+  .marquee span{
+    font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em;
+    padding:0 1.1rem; display:inline-flex; align-items:center;
+    text-transform:lowercase; color:var(--black); font-size:1.5rem;
+  }
+  @keyframes marquee{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; flex:1 1 auto; display:flex; flex-direction:column; justify-content:center;
+    padding-top:7.5rem; padding-bottom:2.4rem; overflow:hidden;
+  }
+  .hero-grid{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1fr; gap:2.5rem; align-items:center;
+  }
+  @media (min-width:960px){
+    .hero-grid{grid-template-columns:minmax(0,700px) 1fr;}
+  }
+
+  .hero-mark{display:flex; align-items:center; justify-content:center; order:-1;}
+  @media (min-width:960px){ .hero-mark{justify-content:flex-end; order:2;} }
+
+  .hero-mark-float{animation:markFloat 6s ease-in-out infinite;}
+  @keyframes markFloat{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-16px);}
+  }
+
+  .hero-mark-enter{
+    opacity:0;
+    animation:markIn 1.3s cubic-bezier(.19,1,.22,1) forwards;
+    animation-delay:.5s;
+  }
+  @keyframes markIn{
+    from{opacity:0; transform:scale(.8) rotate(-8deg);}
+    to{opacity:1; transform:scale(1) rotate(0deg);}
+  }
+
+  .hero-mark-icon-wrap{
+    position:relative;
+    width:clamp(150px, 30vw, 400px);
+    aspect-ratio:254/292;
+    filter:drop-shadow(0 30px 40px rgba(12,12,12,0.12));
+  }
+  .hero-mark-base{width:100%; height:100%; display:block;}
+  @media (prefers-reduced-motion: reduce){
+    .hero-mark-float, .hero-mark-enter{animation:none; opacity:1; transform:none;}
+  }
+
+  .hero-kicker{display:flex; align-items:center; margin-bottom:1.3rem;}
+  .hero h1{
+    font-size:clamp(2.3rem, 6.2vw, 4.9rem);
+    position:relative; z-index:2;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--red);
+  }
+  .hero-sub{
+    max-width:640px; margin-top:1.2rem; font-size:clamp(1.05rem,1.6vw,1.3rem);
+    color:var(--grey-dark);
+  }
+  .hero-cta-row{margin-top:1.8rem; display:flex; gap:1.1rem; flex-wrap:wrap; align-items:center;}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:0.6rem;
+    font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+    padding:1rem 1.8rem; border:1.5px solid var(--black); border-radius:100px;
+    position:relative; overflow:hidden; z-index:1;
+  }
+  .btn-solid{background:var(--black); color:var(--white);}
+  .btn-solid::before{
+    content:""; position:absolute; inset:0; background:var(--red); transform:translateX(-101%);
+    transition:transform .35s ease; z-index:-1;
+  }
+  .btn-solid:hover::before{transform:translateX(0);}
+  .btn-solid:hover{border-color:var(--red);}
+  .btn-outline{background:transparent; color:var(--black);}
+  .btn-outline:hover{background:var(--black); color:var(--white);}
+  .btn-email{text-transform:none; letter-spacing:0.02em;}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0; transform:translateY(36px); transition:opacity .8s ease, transform .8s cubic-bezier(.19,1,.22,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .reveal-delay1.in{transition-delay:.08s;}
+  .reveal-delay2.in{transition-delay:.16s;}
+  .reveal-delay3.in{transition-delay:.24s;}
+  .reveal-delay4.in{transition-delay:.32s;}
+
+  /* ---------- act section shell ---------- */
+  .act{
+    position:relative; padding:7.5rem 0;
+  }
+  .act.dark{background:var(--black); color:var(--white);}
+  .act.dark .eyebrow{color:var(--red);}
+  .act.dark .grey-text{color:#b6b6b6;}
+  .act.paper{background:var(--paper);}
+
+  .act-head{
+    display:flex; flex-direction:column; gap:0.6rem; margin-bottom:3.2rem;
+  }
+  .act-number{
+    font-family:'Inter', sans-serif; font-weight:700; font-size:clamp(4.5rem,11vw,9rem);
+    line-height:0.8; color:transparent; -webkit-text-stroke:1.5px currentColor;
+    opacity:0.16; position:absolute; top:1.5rem; right:var(--gap); z-index:0; pointer-events:none;
+  }
+  .act-title{font-size:clamp(2.4rem,5.4vw,4.4rem); position:relative; z-index:1;}
+  .act-tagline{font-size:clamp(1.05rem,1.6vw,1.35rem); max-width:640px; color:var(--grey-dark); position:relative; z-index:1;}
+  .act.dark .act-tagline{color:#c9c9c9;}
+
+  .lede{font-size:1.12rem; max-width:760px; color:var(--grey-dark);}
+  .act.dark .lede{color:#d8d8d8;}
+  .lede + .lede{margin-top:1rem;}
+  .lede strong, .lede b{color:var(--black); font-weight:700;}
+  .act.dark .lede strong{color:var(--white);}
+
+  /* traits grid */
+  .grid{display:grid; gap:1.6rem; margin-top:2.6rem;}
+  .grid-4{grid-template-columns:repeat(4,1fr);}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  @media (max-width:960px){ .grid-4{grid-template-columns:repeat(2,1fr);} .grid-3{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:620px){ .grid-4, .grid-3, .grid-2{grid-template-columns:1fr;} }
+
+  .trait-card{
+    border-top:1.5px solid var(--black); padding-top:1.1rem;
+  }
+  .act.dark .trait-card{border-top-color:var(--red);}
+  .trait-card h4{font-size:1.4rem; margin-bottom:0.5rem;}
+  .trait-card p{font-size:0.94rem; color:var(--grey-dark);}
+  .act.dark .trait-card p{color:#c9c9c9;}
+
+  .pull-quote{
+    margin:3.4rem 0; padding:2.2rem 0; border-top:1.5px solid var(--line); border-bottom:1.5px solid var(--line);
+  }
+  .act.dark .pull-quote{border-color:var(--white);}
+  .pull-quote p{font-size:clamp(1.4rem,2.6vw,2.1rem); max-width:820px;}
+  .pull-quote cite{display:block; margin-top:1rem; font-style:normal; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--grey);}
+
+  /* develop columns */
+  .dev-col h4{
+    font-size:1.5rem; margin-bottom:1rem; display:flex; align-items:center; gap:0.6rem;
+  }
+  .dev-col h4::before{content:""; width:10px; height:10px; background:var(--red); display:inline-block; border-radius:2px;}
+  .dev-col ul li{
+    position:relative; padding-left:1.3rem; margin-bottom:0.65rem; font-size:0.96rem; color:var(--grey-dark);
+  }
+  .act.dark .dev-col ul li{color:#d3d3d3;}
+  .dev-col ul li::before{content:"—"; position:absolute; left:0; color:var(--red);}
+
+  /* approach split */
+  .split{display:grid; grid-template-columns:0.9fr 1.1fr; gap:var(--gap); align-items:start;}
+  @media (max-width:820px){ .split{grid-template-columns:1fr;} }
+  .big-stat{font-family:'Sora',sans-serif; font-weight:700; letter-spacing:-0.01em; text-transform:lowercase; font-size:clamp(2.6rem,5.6vw,4.3rem); line-height:1.05;}
+  .big-stat .red{color:var(--red);}
+
+  /* timeline before/explore/after */
+  .timeline{display:grid; grid-template-columns:repeat(3,1fr); gap:1.8rem; margin-top:3rem; position:relative;}
+  @media (max-width:820px){ .timeline{grid-template-columns:1fr;} }
+  .timeline-step{
+    background:var(--white); border:1.5px solid var(--black); border-radius:14px; padding:1.9rem 1.6rem;
+    position:relative;
+  }
+  .act.dark .timeline-step{background:var(--near-black); border-color:var(--white);}
+  .timeline-step .tstep-label{
+    font-family:'Inter',sans-serif; font-weight:700; text-transform:uppercase; font-size:0.8rem; letter-spacing:0.12em; color:var(--red); margin-bottom:0.8rem; display:block;
+  }
+  .timeline-step h4{font-size:1.6rem; margin-bottom:0.7rem;}
+  .timeline-step p{font-size:0.92rem; color:var(--grey-dark);}
+  .act.dark .timeline-step p{color:#c9c9c9;}
+  .timeline-step ul{margin-top:0.8rem; display:flex; flex-wrap:wrap; gap:0.4rem;}
+  .timeline-step ul li{
+    font-size:0.72rem; letter-spacing:0.05em; text-transform:lowercase; border:1.5px solid var(--black);
+    padding:0.3rem 0.6rem; border-radius:100px; color:var(--black); font-weight:600;
+  }
+  .act.dark .timeline-step ul li{border-color:var(--white); color:#c9c9c9;}
+
+  /* offer cards */
+  .offer-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.8rem; margin-top:2.8rem;}
+  @media (max-width:820px){ .offer-grid{grid-template-columns:1fr;} }
+  .offer-card{
+    padding:2.4rem; border-radius:18px; background:var(--white); border:1.5px solid var(--black);
+    display:flex; flex-direction:column; height:100%;
+  }
+  .offer-card.featured{background:var(--black); color:var(--white); border-color:var(--black);}
+  .offer-card .eyebrow{margin-bottom:0.7rem;}
+  .offer-card h3{font-size:2.1rem; margin-bottom:0.6rem;}
+  .offer-card p.desc{color:var(--grey-dark); margin-bottom:1.3rem;}
+  .offer-card.featured p.desc{color:#c9c9c9;}
+  .offer-card ul{margin-top:auto; padding-top:1rem; border-top:1.5px solid var(--black);}
+  .offer-card.featured ul{border-color:var(--white);}
+  .offer-card ul li{font-size:0.9rem; padding:0.3rem 0; color:var(--grey-dark);}
+  .offer-card.featured ul li{color:#d3d3d3;}
+
+  /* why theatre skills */
+  .skill{padding:1.6rem 0; border-bottom:1.5px solid var(--black); display:grid; grid-template-columns:120px 1fr; gap:1.2rem; align-items:baseline;}
+  .act.dark .skill{border-color:var(--white);}
+  .skill:last-child{border-bottom:none;}
+  .skill .sk-name{font-family:'Sora',sans-serif; font-weight:700; letter-spacing:-0.01em; text-transform:lowercase; font-size:1.3rem; color:var(--red);}
+  .skill p{color:var(--grey-dark); font-size:0.96rem;}
+  .act.dark .skill p{color:#c9c9c9;}
+  @media (max-width:600px){ .skill{grid-template-columns:1fr; gap:0.3rem;} }
+
+  /* closing banner within act 1 */
+  .closing-banner{
+    margin-top:4rem; padding:3.2rem var(--gap); background:var(--red); color:var(--white);
+    border-radius:20px; text-align:center;
+  }
+  .closing-banner h3{font-size:clamp(1.8rem,4vw,3rem); margin-bottom:0.9rem;}
+  .closing-banner p{max-width:560px; margin:0 auto 1.6rem; opacity:0.92;}
+  .closing-banner .btn{border-color:var(--white); color:var(--white);}
+  .closing-banner .btn::before{background:var(--black);}
+
+  /* scenario tags */
+  .tag-cloud{display:flex; flex-wrap:wrap; gap:0.7rem; margin-top:2rem;}
+  .tag-cloud span{
+    border:1.5px solid var(--line); padding:0.55rem 1.1rem; border-radius:100px; font-size:0.85rem;
+  }
+  .act.dark .tag-cloud span{border-color:var(--white);}
+  .lede .tag-cloud span{color:var(--black); font-weight:600; border:1.5px solid var(--black);}
+  .tag-cloud span:hover{background:var(--red); color:var(--white); border-color:var(--red); cursor:default;}
+
+  .oea-row{display:flex; align-items:center; gap:1rem; margin-top:3rem; flex-wrap:wrap;}
+  .oea-row .word{font-family:'Sora',sans-serif; font-weight:700; letter-spacing:-0.01em; text-transform:lowercase; font-size:clamp(1.4rem,2.8vw,2.2rem);}
+  .oea-row .arrow{color:var(--red); font-size:1.6rem;}
+
+  /* productions */
+  .prod-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.8rem; margin-top:3rem;}
+  @media (max-width:820px){ .prod-grid{grid-template-columns:1fr;} }
+  .prod-card{border:1.5px solid var(--white); border-radius:16px; overflow:hidden; background:var(--near-black);}
+  .prod-photo{
+    aspect-ratio:4/3; position:relative; overflow:hidden;
+    background:repeating-linear-gradient(135deg, #1b1b1b, #1b1b1b 12px, #1f1f1f 12px, #1f1f1f 24px);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .prod-photo::before{
+    content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:radial-gradient(circle at 50% 30%, rgba(255,27,0,0.22), transparent 60%);
+    mix-blend-mode:multiply;
+  }
+  .prod-photo img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 22%; z-index:0;
+  }
+  .prod-photo span{
+    font-family:'Inter',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; font-size:0.68rem; color:#9a9a9a;
+    border:1.5px dashed rgba(255,255,255,0.3); padding:0.5rem 1rem; border-radius:100px; position:relative; z-index:1;
+  }
+  .prod-body{padding:1.6rem 1.7rem 1.9rem;}
+  .prod-body .eyebrow{color:var(--red);}
+  .prod-body h4{font-size:1.9rem; margin:0.4rem 0 0.3rem;}
+  .prod-body .meta{font-size:0.82rem; color:#a9a9a9; margin-bottom:0.8rem;}
+  .prod-body p{font-size:0.92rem; color:#c9c9c9;}
+  .prod-note{
+    margin-top:1.6rem; font-size:0.82rem; color:#9a9a9a; border-left:1.5px solid var(--red); padding-left:1rem;
+  }
+
+  /* bio */
+  .bio-grid{display:grid; grid-template-columns:0.75fr 1.25fr; gap:var(--gap); align-items:start;}
+  @media (max-width:860px){ .bio-grid{grid-template-columns:1fr;} }
+  .bio-photo{
+    position:relative; border-radius:18px; overflow:hidden; aspect-ratio:3/4;
+  }
+  .bio-photo img{width:100%; height:100%; object-fit:cover; filter:grayscale(35%) contrast(1.05);}
+  .bio-photo::after{
+    content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,27,0,0) 60%, rgba(255,27,0,0.28));
+    mix-blend-mode:multiply;
+  }
+  .bio-tagline{font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--grey); margin-top:0.9rem;}
+  .bio-text p{margin-bottom:1rem; color:var(--grey-dark); font-size:1rem;}
+  .bio-text .name{font-size:clamp(2rem,4.2vw,3rem); margin-bottom:0.3rem;}
+  .bio-text .role{font-size:1rem; color:var(--red); font-weight:600; letter-spacing:0.04em; margin-bottom:1.6rem; display:block;}
+
+  /* contact / footer */
+  footer{background:var(--black); color:var(--white); padding:6rem 0 2.4rem; position:relative;}
+  .footer-cta h2{font-size:clamp(2rem,5.6vw,4rem); max-width:820px;}
+  .footer-cta p{margin-top:1.3rem; max-width:520px; color:#c9c9c9; font-size:1.05rem;}
+  .footer-cta{margin-bottom:4.5rem;}
+  .footer-cta .btn{margin-top:2rem;}
+  .footer-cta .btn-solid{background:var(--red); border-color:var(--red);}
+  .footer-cta .btn-solid::before{background:var(--white);}
+  .footer-cta .btn-solid:hover{color:var(--black); border-color:var(--white);}
+
+  .footer-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; padding-top:2.6rem; border-top:1.5px solid var(--white);}
+  @media (max-width:760px){ .footer-grid{grid-template-columns:repeat(2,1fr);} }
+  .footer-col h5{font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:#8a8a8a; margin-bottom:0.9rem;}
+  .footer-col a, .footer-col p{font-size:0.9rem; color:#d3d3d3; display:block; margin-bottom:0.5rem;}
+  .footer-col a:hover{color:var(--red);}
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; margin-top:3rem; padding-top:1.6rem;
+    border-top:1.5px solid var(--white); font-size:0.78rem; color:#8a8a8a; flex-wrap:wrap; gap:0.8rem;
+  }
+  .footer-bottom a:hover{color:var(--red);}
+
+  .placeholder-note{
+    font-size:0.72rem; letter-spacing:0.03em; color:#8a8a8a; margin-top:0.4rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ================= HEADER ================= -->
+<header id="siteHeader">
+  <div class="wrap">
+    <a href="#home" class="logo"><img src="assets/logo/nav-logo-black.svg" alt="Fin'Art"></a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="#act1">Public Speaking</a></li>
+        <li><a href="#act2">Simulations</a></li>
+        <li><a href="#act3">Theatre</a></li>
+        <li><a href="#bio">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <button class="mobile-close" id="mobileCloseBtn" aria-label="Close menu"><span></span><span></span></button>
+  <ul>
+    <li><a href="#act1">Public Speaking</a></li>
+    <li><a href="#act2">Simulations</a></li>
+    <li><a href="#act3">Theatre</a></li>
+    <li><a href="#bio">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div>
+
+<!-- ================= HERO ================= -->
+<div class="hero-viewport">
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="hero-kicker reveal"><span class="eyebrow">Theatre as a lever for leadership</span></div>
+      <h1 class="reveal reveal-delay1">Speak with presence.<br>Communicate with <em>impact</em>.</h1>
+      <p class="hero-sub reveal reveal-delay2">Effective communication is not only about choosing the right words — it is about how you embody them. At Fin'Art, we use the techniques of theatre to help leaders and professionals strengthen the way they speak, connect and influence.</p>
+      <div class="hero-cta-row reveal reveal-delay3">
+        <a href="#contact" class="btn btn-solid">Talk to us about your needs</a>
+        <a href="#act1" class="btn btn-outline">Explore the programmes</a>
+      </div>
+    </div>
+    <div class="hero-mark" aria-hidden="true">
+      <div class="hero-mark-float">
+        <div class="hero-mark-enter">
+          <div class="hero-mark-icon-wrap">
+            <img class="hero-mark-base" src="assets/logo/icon-black.svg" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Presence</span><span>Voice</span><span>Rhythm</span><span>Silence</span><span>Confidence</span><span>Authenticity</span><span>Impact</span><span>Presence</span><span>Voice</span><span>Rhythm</span><span>Silence</span><span>Confidence</span><span>Authenticity</span><span>Impact</span><span>Presence</span><span>Voice</span><span>Rhythm</span><span>Silence</span><span>Confidence</span><span>Authenticity</span><span>Impact</span><span>Presence</span><span>Voice</span><span>Rhythm</span><span>Silence</span><span>Confidence</span><span>Authenticity</span><span>Impact</span><span>Presence</span><span>Voice</span><span>Rhythm</span><span>Silence</span><span>Confidence</span><span>Authenticity</span><span>Impact</span><span>Presence</span><span>Voice</span><span>Rhythm</span><span>Silence</span><span>Confidence</span><span>Authenticity</span><span>Impact</span><span>Presence</span><span>Voice</span><span>Rhythm</span><span>Silence</span><span>Confidence</span><span>Authenticity</span><span>Impact</span><span>Presence</span><span>Voice</span><span>Rhythm</span><span>Silence</span><span>Confidence</span><span>Authenticity</span><span>Impact</span>
+  </div>
+</div>
+</div>
+
+<!-- ================= ACT I — PUBLIC SPEAKING & LEADERSHIP ================= -->
+<section class="act" id="act1">
+  <div class="wrap">
+    <span class="act-number">01</span>
+    <div class="act-head reveal">
+      <span class="eyebrow">Act I</span>
+      <h2 class="act-title">Public Speaking &amp; Leadership</h2>
+      <p class="act-tagline">Theatre as a lever for leadership.</p>
+    </div>
+
+    <div class="lede reveal reveal-delay1">
+      <p>Effective communication is not only about choosing the right words. It is about <strong>how you embody them</strong>. At Fin'Art, we use the techniques of theatre to help leaders and professionals strengthen the way they speak, connect and influence.</p>
+      <p>We work on the full dimension of communication: <strong>voice, posture, breathing, rhythm, silence, eye contact, movement, message and intention</strong>. The objective is simple: to help each participant communicate with greater confidence, authenticity and impact.</p>
+    </div>
+
+    <div class="grid grid-4 reveal reveal-delay2">
+      <div class="trait-card"><h4>Authentic &amp; embodied</h4><p>They live what they say. Their body, voice and intention support their message.</p></div>
+      <div class="trait-card"><h4>Structured</h4><p>They communicate a clear message with a strong beginning, development and conclusion.</p></div>
+      <div class="trait-card"><h4>Connected</h4><p>They understand their audience, listen actively, adapt their communication and create engagement.</p></div>
+      <div class="trait-card"><h4>Impactful</h4><p>They use rhythm, silence, voice, posture and eye contact to reinforce their message.</p></div>
+    </div>
+
+    <div class="pull-quote reveal">
+      <p class="quote">"It is not enough to say a text. You have to live it."</p>
+      <cite>— Michel Bouquet</cite>
+    </div>
+
+    <div class="act-head reveal" style="margin-bottom:2rem;">
+      <span class="eyebrow">What you will develop</span>
+      <h3 style="font-size:clamp(1.8rem,3.6vw,2.6rem);">Our programmes combine personal development with practical communication skills.</h3>
+    </div>
+    <div class="grid grid-3 reveal reveal-delay1">
+      <div class="dev-col">
+        <h4>Confidence &amp; Presence</h4>
+        <ul>
+          <li>Speak with greater confidence</li>
+          <li>Turn nervousness into energy</li>
+          <li>Align words, body and intention</li>
+          <li>Develop an authentic and credible presence</li>
+        </ul>
+      </div>
+      <div class="dev-col">
+        <h4>Voice &amp; Body</h4>
+        <ul>
+          <li>Improve breathing and vocal projection</li>
+          <li>Work on articulation, rhythm and intonation</li>
+          <li>Use silence effectively</li>
+          <li>Strengthen posture, movement and eye contact</li>
+          <li>Identify and reduce distracting gestures</li>
+        </ul>
+      </div>
+      <div class="dev-col">
+        <h4>Message &amp; Impact</h4>
+        <ul>
+          <li>Structure clear and compelling messages</li>
+          <li>Develop stronger storytelling</li>
+          <li>Adapt your communication to different audiences</li>
+          <li>Create greater engagement and connection</li>
+          <li>Communicate with clarity and intention</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="split reveal" style="margin-top:5rem;">
+      <div>
+        <span class="eyebrow">The Fin'Art Approach</span>
+        <div class="big-stat" style="margin-top:0.8rem;"><span class="red">20%</span> Theory<br>80% Practice</div>
+      </div>
+      <div class="lede">
+        <p>We believe that communication skills cannot be developed through theory alone. Participants need to <strong>speak, experiment, observe, adjust and try again</strong>. Our programmes therefore combine:</p>
+        <div class="tag-cloud">
+          <span>Targeted concepts in leadership &amp; communication</span>
+          <span>Theatrical techniques: voice, diction, rhythm, eye contact, space</span>
+          <span>Individual &amp; collective exercises</span>
+          <span>Real professional situations</span>
+          <span>Personalised feedback</span>
+          <span>Practical challenges</span>
+          <span>Video-based before / after analysis</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:5rem;">
+      <span class="eyebrow">A visible transformation</span>
+      <h3 style="font-size:clamp(1.8rem,3.6vw,2.6rem); margin-top:0.6rem;">Learning through experience.</h3>
+      <div class="timeline">
+        <div class="timeline-step">
+          <span class="tstep-label">Before</span>
+          <h4>The starting point</h4>
+          <p>Participants present a real speech, presentation or professional situation. The performance can be recorded to provide an objective starting point.</p>
+        </div>
+        <div class="timeline-step">
+          <span class="tstep-label">Explore</span>
+          <h4>Practical work</h4>
+          <p>Through practical exercises, we work on:</p>
+          <ul>
+            <li>Breathing</li><li>Voice</li><li>Posture</li><li>Eye contact</li><li>Gesture</li><li>Rhythm</li><li>Silence</li><li>Presence</li><li>Connection</li>
+          </ul>
+        </div>
+        <div class="timeline-step">
+          <span class="tstep-label">After</span>
+          <h4>Tangible progress</h4>
+          <p>Participants return to their original speaking situation and apply what they have learned. A second recording can be compared with the first.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:5rem;">
+      <span class="eyebrow">Two ways to work with Fin'Art</span>
+      <div class="offer-grid">
+        <div class="offer-card">
+          <span class="eyebrow">Learn through experience</span>
+          <h3>Corporate Workshops</h3>
+          <p class="desc">Interactive workshops designed for teams and groups of professionals, with a maximum of 10 participants. Available as one or two-day programmes, combining group dynamics, theatrical exercises, professional situations and individual feedback — adapted to your organisation.</p>
+          <ul>
+            <li>Leadership teams</li>
+            <li>Managers</li>
+            <li>High-potential professionals</li>
+            <li>Client-facing teams</li>
+            <li>Professionals regularly presenting or speaking in public</li>
+          </ul>
+        </div>
+        <div class="offer-card featured">
+          <span class="eyebrow">A tailored approach for leaders</span>
+          <h3>Executive Coaching</h3>
+          <p class="desc">Individual coaching designed around the specific communication needs of senior professionals and executives. We work directly on your own professional situations — with one objective: to strengthen confidence and impact while preserving authenticity.</p>
+          <ul>
+            <li>Important speeches</li>
+            <li>Strategic presentations</li>
+            <li>Executive or board meetings</li>
+            <li>Conferences &amp; client pitches</li>
+            <li>High-stakes conversations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:5rem;">
+      <span class="eyebrow">Why theatre?</span>
+      <h3 style="font-size:clamp(1.8rem,3.6vw,2.6rem); margin-top:0.6rem; margin-bottom:1.5rem;">Theatre develops skills that are fundamental to leadership.</h3>
+      <div class="skill"><span class="sk-name">Presence</span><p>Being fully engaged in the moment.</p></div>
+      <div class="skill"><span class="sk-name">Voice</span><p>Using tone, rhythm, volume and silence with intention.</p></div>
+      <div class="skill"><span class="sk-name">Body</span><p>Understanding how posture, movement and gesture influence perception.</p></div>
+      <div class="skill"><span class="sk-name">Connection</span><p>Reading an audience and creating engagement.</p></div>
+      <div class="skill"><span class="sk-name">Adaptability</span><p>Responding to the unexpected without losing focus.</p></div>
+      <div class="skill"><span class="sk-name">Authenticity</span><p>Communicating in a way that feels credible and true.</p></div>
+      <p class="lede" style="margin-top:2rem;">At Fin'Art, these techniques are not taught for the stage. They are applied directly to the professional situations that matter to you.</p>
+    </div>
+
+    <div class="closing-banner reveal">
+      <h3>Embody your message.<br>Inspire confidence.</h3>
+      <p>Great communication is not about performing a role. It is about finding the most confident, clear and impactful version of your own voice.</p>
+      <a href="#contact" class="btn btn-solid">Talk to us about your needs</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACT II — BESPOKE BUSINESS SIMULATIONS ================= -->
+<section class="act dark" id="act2">
+  <div class="wrap">
+    <span class="act-number">02</span>
+    <div class="act-head reveal">
+      <span class="eyebrow">Act II</span>
+      <h2 class="act-title">Bespoke Business Simulations</h2>
+      <p class="act-tagline">Turning real workplace challenges into learning experiences.</p>
+    </div>
+
+    <div class="lede reveal reveal-delay1">
+      <p>Fin'Art designs <strong>tailor-made role-play scenarios</strong> inspired by real professional situations. Working with the organisation, we identify challenging or sensitive situations and transform them into realistic scenarios that allow participants to observe, experiment, react and learn through experience.</p>
+    </div>
+
+    <div class="reveal reveal-delay2" style="margin-top:2.2rem;">
+      <span class="eyebrow">Scenarios can be developed around</span>
+      <div class="tag-cloud">
+        <span>Difficult conversations</span>
+        <span>Giving or receiving feedback</span>
+        <span>Managing conflict</span>
+        <span>Client meetings</span>
+        <span>Negotiations</span>
+        <span>Team management</span>
+        <span>Handling objections or resistance</span>
+        <span>High-pressure conversations</span>
+      </div>
+    </div>
+
+    <div class="lede reveal" style="margin-top:2.8rem;">
+      <p>Participants are placed at the heart of the situation and invited to test different approaches in a safe environment. The objective is not to "act". It is to <strong>experience the situation</strong>, understand its dynamics and develop more effective ways of communicating and responding.</p>
+    </div>
+
+    <div class="reveal oea-row">
+      <span class="word">Observe</span><span class="arrow">→</span>
+      <span class="word">Experience</span><span class="arrow">→</span>
+      <span class="word">Adjust</span>
+    </div>
+    <p class="lede reveal" style="margin-top:1.2rem;">Each scenario can be followed by facilitated discussion, individual and collective feedback, and a second attempt allowing participants to immediately put new approaches into practice.</p>
+
+    <div class="closing-banner reveal" style="margin-top:4rem;">
+      <h3>Design a scenario<br>around your reality.</h3>
+      <p>Bring us a real workplace challenge and we'll build a scenario your team can safely rehearse, fail at, and master.</p>
+      <a href="#contact" class="btn btn-solid">Talk to us about a bespoke simulation</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track" style="animation-duration:41.3s;">
+    <span>Act III</span><span>Theatre</span><span>Productions</span><span>The Stage</span><span>Craft</span><span>Creativity</span><span>Act III</span><span>Theatre</span><span>Productions</span><span>The Stage</span><span>Craft</span><span>Creativity</span><span>Act III</span><span>Theatre</span><span>Productions</span><span>The Stage</span><span>Craft</span><span>Creativity</span><span>Act III</span><span>Theatre</span><span>Productions</span><span>The Stage</span><span>Craft</span><span>Creativity</span><span>Act III</span><span>Theatre</span><span>Productions</span><span>The Stage</span><span>Craft</span><span>Creativity</span><span>Act III</span><span>Theatre</span><span>Productions</span><span>The Stage</span><span>Craft</span><span>Creativity</span><span>Act III</span><span>Theatre</span><span>Productions</span><span>The Stage</span><span>Craft</span><span>Creativity</span><span>Act III</span><span>Theatre</span><span>Productions</span><span>The Stage</span><span>Craft</span><span>Creativity</span>
+  </div>
+</div>
+
+<!-- ================= ACT III — THEATRE PRODUCTIONS ================= -->
+<section class="act dark" id="act3">
+  <div class="wrap">
+    <span class="act-number">03</span>
+    <div class="act-head reveal">
+      <span class="eyebrow">Act III</span>
+      <h2 class="act-title">Theatre Productions</h2>
+      <p class="act-tagline">The stage is where our expertise begins.</p>
+    </div>
+
+    <div class="lede reveal reveal-delay1">
+      <p>Fin'Art also develops and produces professional theatre projects. Our artistic work is an integral part of who we are: it keeps us connected to the discipline, creativity and demands of live performance that inspire our corporate programmes.</p>
+    </div>
+
+    <div class="reveal reveal-delay2">
+      <span class="eyebrow">Discover our productions</span>
+      <div class="prod-grid">
+        <div class="prod-card">
+          <div class="prod-photo"><img src="assets/productions/soeurs.jpg" alt="Sœurs, de Pascal Rambert"></div>
+          <div class="prod-body">
+            <span class="eyebrow">Theatre</span>
+            <h4>Sœurs</h4>
+            <div class="meta">Pascal Rambert — Dirigé par Joffrey Roggeman — Nikita Adamski, Anne Catherine Grave</div>
+            <p>Une plongée au cœur des liens familiaux, où amour, conflits et non-dits façonnent l'identité. Entre luttes intimes et échos des drames du monde, Pascal Rambert questionne notre rapport à l'autre. Un théâtre qui bouscule, éclaire et invite à l'engagement.</p>
+          </div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-photo"><img src="assets/productions/soeurs.jpg" alt="Sœurs, de Pascal Rambert"></div>
+          <div class="prod-body">
+            <span class="eyebrow">Theatre</span>
+            <h4>Sœurs</h4>
+            <div class="meta">Pascal Rambert — Dirigé par Joffrey Roggeman — Nikita Adamski, Anne Catherine Grave</div>
+            <p>Une plongée au cœur des liens familiaux, où amour, conflits et non-dits façonnent l'identité. Entre luttes intimes et échos des drames du monde, Pascal Rambert questionne notre rapport à l'autre. Un théâtre qui bouscule, éclaire et invite à l'engagement.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="lede reveal" style="margin-top:3.5rem;">We do not simply teach theatrical techniques. <strong>We practise them on stage.</strong></p>
+  </div>
+</section>
+
+<!-- ================= BIO ================= -->
+<section class="act paper" id="bio">
+  <div class="wrap">
+    <div class="act-head reveal">
+      <span class="eyebrow">Behind Fin'Art</span>
+      <h2 class="act-title">The Founder</h2>
+    </div>
+
+    <div class="bio-grid reveal reveal-delay1">
+      <div>
+        <div class="bio-photo"><img src="assets/anne-catherine.jpg" alt="Anne-Catherine, founder of Fin'Art" loading="lazy"></div>
+      </div>
+      <div class="bio-text">
+        <h3 class="name">Anne-Catherine</h3>
+        <span class="role">Founder, Fin'Art</span>
+        <p>Anne-Catherine used to be a chartered accountant in Luxembourg and a qualified attorney in France and Luxembourg. She has over 24 years' experience in the PE / RE sectors.</p>
+        <p>Anne-Catherine started her career as a tax advisor at EY in Luxembourg and New York before transitioning into a Senior Tax Advisor position at the law firm Arendt. Her tenure at Arendt Services and later at Ocorian not only strengthened her reputation as a trusted advisor in corporate governance and compliance, but also reflected her entrepreneurial spirit — having played a key role in the early development and structuring of both businesses in Luxembourg.</p>
+        <p>Over the years, Anne-Catherine has held several senior leadership positions, including Country Head of Crestbridge Luxembourg, a firm specialised in corporate and fund administration, and Partner at Deloitte Luxembourg, where she successfully built the Corporate Services practice from the ground up and served as Deputy Tax Risk Leader.</p>
+        <p>Anne-Catherine holds Master's Degrees in Economics and in International &amp; European Law, as well as Post Graduate diplomas in Political Sciences and in International Business Law. She is also a Certified International Control Specialist and holds a Risk Management certification. Anne-Catherine was also Chair of the ILA Company Secretarial and Governance Committee for four years, where she contributed to the promotion of the Company Secretary and Governance Officer Certification.</p>
+        <p>She is currently a speaker for the Baltic Institute for Corporate Governance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT / FOOTER ================= -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-cta reveal">
+      <span class="eyebrow">Let's talk</span>
+      <h2>Ready to embody<br>your message?</h2>
+      <p>Whether it's a workshop, a coaching programme or a bespoke simulation — tell us about your challenge and we'll design the right experience.</p>
+      <a href="mailto:hello@fin-art.lu" class="btn btn-solid btn-email">hello@fin-art.lu</a>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="#home" class="footer-logo"><img src="assets/logo/fin-art-logo-tagline-white.svg" alt="Fin'Art — Business Theater"></a>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <a href="#act1">Public Speaking &amp; Leadership</a>
+        <a href="#act2">Business Simulations</a>
+        <a href="#act3">Theatre Productions</a>
+        <a href="#bio">About</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="mailto:hello@fin-art.lu">hello@fin-art.lu</a>
+        <a href="tel:+352621123456">+352 621 123 456</a>
+      </div>
+      <div class="footer-col">
+        <h5>Follow</h5>
+        <a href="#">LinkedIn</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Fin'Art. All rights reserved.</span>
+      <a href="https://fwi.lu" target="_blank" rel="noopener">fwi.lu</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  }, {passive:true});
+
+  // mobile menu
+  const burger = document.getElementById('burgerBtn');
+  const panel = document.getElementById('mobilePanel');
+  const mobileClose = document.getElementById('mobileCloseBtn');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    panel.classList.toggle('open');
+  });
+  mobileClose.addEventListener('click', () => {
+    burger.classList.remove('open');
+    panel.classList.remove('open');
+  });
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burger.classList.remove('open');
+    panel.classList.remove('open');
+  }));
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -60px 0px'});
+  revealEls.forEach(el => io.observe(el));
+
+  // custom cursor (desktop only)
+  const dot = document.getElementById('cursorDot');
+  if(window.matchMedia('(hover:hover)').matches){
+    window.addEventListener('mousemove', (e) => {
+      dot.classList.add('show');
+      dot.style.left = e.clientX + 'px';
+      dot.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, .trait-card, .offer-card').forEach(el => {
+      el.addEventListener('mouseenter', () => dot.classList.add('big'));
+      el.addEventListener('mouseleave', () => dot.classList.remove('big'));
+    });
+  }
+</script>
+
+</body>
+</html>
